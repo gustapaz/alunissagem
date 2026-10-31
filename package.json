@@ -1,0 +1,33 @@
+{
+  "name": "alunissagem",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "react-router dev --host 127.0.0.1 --port 5193",
+    "build": "react-router build && node scripts/pages.mjs",
+    "preview": "node scripts/preview.mjs",
+    "test": "vitest run",
+    "check": "prettier --check app lib tests vite.config.ts react-router.config.ts",
+    "typecheck": "react-router typegen && tsc --noEmit"
+  },
+  "dependencies": {
+    "react": "latest",
+    "react-dom": "latest",
+    "react-router": "latest",
+    "@react-router/node": "latest",
+    "isbot": "^5"
+  },
+  "devDependencies": {
+    "@react-router/dev": "latest",
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "@types/node": "latest",
+    "typescript": "^6.0.3",
+    "vite": "latest",
+    "vitest": "^5.0.5",
+    "prettier": "^3.9.10",
+    "@fontsource/ibm-plex-mono": "latest",
+    "@fontsource/barlow-condensed": "latest"
+  }
+}

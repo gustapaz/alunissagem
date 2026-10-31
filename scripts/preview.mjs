@@ -1,0 +1,5 @@
+import {createServer} from 'node:http';
+import {readFile,stat} from 'node:fs/promises';
+import {resolve,extname,sep} from 'node:path';
+const root=resolve('dist'),base='/alunissagem';const mime={'.html':'text/html;charset=utf-8','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.jpg':'image/jpeg','.webp':'image/webp','.woff2':'font/woff2','.data':'text/x-script'};
+createServer(async(req,res)=>{try{const path=decodeURIComponent(new URL(req.url,'http://localhost').pathname);if(!path.startsWith(base+'/')){res.writeHead(302,{Location:base+'/'+new URL(req.url,'http://localhost').search});return res.end();}let file=resolve(root,'.'+path.slice(base.length));if(!file.startsWith(root+sep)&&file!==root){res.writeHead(403);return res.end();}if((await stat(file)).isDirectory())file=resolve(file,'index.html');res.setHeader('Content-Type',mime[extname(file)]||'application/octet-stream');res.end(await readFile(file));}catch{res.writeHead(404);res.end('Not found');}}).listen(5193,'127.0.0.1',()=>console.log('http://127.0.0.1:5193/alunissagem/'));
